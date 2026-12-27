@@ -1,5 +1,6 @@
 // The pointer drags ink dust across the closing section. Grains land in a loose band
 // around its path, stay where they fell, and drop out one by one within 1.4 seconds.
+// Scrolling under a still pointer drags dust too: what counts is the path over the section.
 
 const MAX = 9000;
 const PER_PX = 11;
@@ -17,23 +18,13 @@ export function createTrail(host: HTMLElement, color = 'rgb(37 37 37 / 0.52)') {
   // One ring buffer: x, y and the moment each grain goes out.
   const gx = new Int16Array(MAX), gy = new Int16Array(MAX), end = new Float64Array(MAX);
   let head = 0, raf = 0, latest = 0, travelled = 0;
-  let px = 0, py = 0, seen = 0;
+  let px = 0, py = 0, cx = 0, cy = 0, known = false, near = false, inside = false;
 
   const size = () => { canvas.width = host.offsetWidth; canvas.height = host.offsetHeight; };
-  const draw = (now: number) => {
-    c.clearRect(0, 0, canvas.width, canvas.height);
-    c.fillStyle = color;
-    for (let i = 0; i < MAX; i++) if (end[i] > now) c.fillRect(gx[i], gy[i], 1, 1);
-    raf = latest > now ? requestAnimationFrame(draw) : 0;
-  };
-
-  const move = (e: PointerEvent) => {
-    const now = performance.now();
-    const r = host.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    const fresh = now - seen > 250;
+  const drop = (x: number, y: number, now: number) => {
     const dx = x - px, dy = y - py, d = Math.hypot(dx, dy);
-    if (!fresh && d > 0) {
+    if (d < 0.5) return;
+    if (inside) {
       const n = Math.min(Math.round(d * PER_PX), MAX / 2);
       for (let i = 0; i < n; i++) {
         const t = Math.random();
@@ -48,14 +39,43 @@ export function createTrail(host: HTMLElement, color = 'rgb(37 37 37 / 0.52)') {
       }
       travelled += d;
       latest = now + 1450;
-      if (!raf) raf = requestAnimationFrame(draw);
     }
-    px = x; py = y; seen = now;
+    px = x; py = y;
   };
+
+  let dirty = false;
+  // Runs only while the section is on screen and the pointer is on the page.
+  const frame = (now: number) => {
+    raf = (near && known) || dirty ? requestAnimationFrame(frame) : 0;
+    const r = host.getBoundingClientRect();
+    const x = cx - r.left, y = cy - r.top;
+    const over = known && x >= 0 && y >= 0 && x <= r.width && y <= r.height;
+    // Coming in from outside starts a new path instead of a line from the old one.
+    if (over && !inside) { px = x; py = y; }
+    inside = over;
+    drop(x, y, now);
+    if (!dirty && latest <= now) return;
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    c.fillStyle = color;
+    for (let i = 0; i < MAX; i++) if (end[i] > now) c.fillRect(gx[i], gy[i], 1, 1);
+    dirty = latest > now;
+  };
+  const wake = () => { if (!raf && near && known) { inside = false; raf = requestAnimationFrame(frame); } };
+
+  const move = (e: PointerEvent) => { cx = e.clientX; cy = e.clientY; known = true; wake(); };
+  const leave = () => { known = false; };
+  const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; wake(); });
 
   const ro = new ResizeObserver(size);
   host.prepend(canvas);
   ro.observe(host);
-  host.addEventListener('pointermove', move, { passive: true });
-  return () => { cancelAnimationFrame(raf); ro.disconnect(); host.removeEventListener('pointermove', move); canvas.remove(); };
+  io.observe(host);
+  // On the document, so the place of a pointer that has not moved since is known here.
+  document.addEventListener('pointermove', move, { passive: true });
+  document.documentElement.addEventListener('pointerleave', leave);
+  return () => {
+    cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); canvas.remove();
+    document.removeEventListener('pointermove', move);
+    document.documentElement.removeEventListener('pointerleave', leave);
+  };
 }
