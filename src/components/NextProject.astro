@@ -1,0 +1,11 @@
+---
+import { projects } from '../data/projects';
+const pages = projects.filter((p) => p.href);
+const next = pages[(pages.findIndex((p) => p.slug === Astro.props.slug) + 1) % pages.length];
+---
+<nav class="next wrap" aria-label="Next project">
+  <a href={next.href}>
+    <span class="next-text"><span>Next project</span><b>{next.title}</b></span>
+    <span class="next-img"><img src={next.card} width="1600" height="900" alt="" loading="lazy" decoding="async" /></span>
+  </a>
+</nav>

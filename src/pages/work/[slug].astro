@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import NextProject from '../../components/NextProject.astro';
+import Shot from '../../components/Shot.astro';
+import { cases } from '../../data/cases';
+import { projects } from '../../data/projects';
+
+export const getStaticPaths = () => cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+const { c } = Astro.props;
+const p = projects.find((x) => x.slug === c.slug)!;
+---
+<Base title={`${p.title}: Mahdi Fazel`} description={p.summary}>
+  <article>
+    <header class="case wrap">
+      <h1><span class="line"><b data-rise>{p.title}</b></span><span class="line"><span data-rise>{c.line}</span></span></h1>
+      <div class="case-intro">
+        <div>
+          <p>{c.intro}</p>
+          {c.live && <Button href={c.live.href} external icon label={c.live.label} class="case-live" />}
+        </div>
+        <dl class="facts">{c.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    </header>
+
+    <div class="shots wrap"><Shot m={c.media[0]} eager /></div>
+
+    <div class="story wrap">
+      {c.blocks.map((b) => <section><h2>{b.title}</h2><p>{b.text}</p></section>)}
+    </div>
+
+    <ul class="numbers wrap">{p.metrics.map((m) => <li><b>{m.value}</b><span>{m.label}</span></li>)}</ul>
+
+    <div class="shots wrap">{c.media.slice(1).map((m) => <Shot m={m} />)}</div>
+  </article>
+  <NextProject slug={c.slug} />
+</Base>

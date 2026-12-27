@@ -1,0 +1,36 @@
+---
+import Mark from './Mark.astro';
+// The hollow: everything around the mark casts a soft shadow into it. Moving the
+// shade moves the light (main.ts), and the blurred shapes themselves never change.
+const mark = 'M50 50V0A25 25 0 0 1 50 50ZM50 50H100A25 25 0 0 1 50 50ZM50 50V100A25 25 0 0 1 50 50ZM50 50H0A25 25 0 0 1 50 50Z';
+const around = `M-40-40H140V140H-40Z${mark}`;
+---
+<div class="trio">
+  <div class="trio-mark">
+    <svg class="mark deboss" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <clipPath id="hollow"><path d={mark} /></clipPath>
+        <filter id="shade-soft" filterUnits="userSpaceOnUse" x="-45" y="-45" width="190" height="190"><feGaussianBlur stdDeviation="1.1" /></filter>
+        <filter id="edge-soft" filterUnits="userSpaceOnUse" x="-45" y="-45" width="190" height="190"><feGaussianBlur stdDeviation="0.55" /></filter>
+      </defs>
+      <g clip-path="url(#hollow)" fill="#6f6a61" fill-rule="evenodd">
+        <path d={around} filter="url(#edge-soft)" opacity="0.42" />
+        <g class="shade" transform="translate(2.2 2.6)"><path d={around} filter="url(#shade-soft)" opacity="0.4" /></g>
+      </g>
+    </svg>
+    <Mark class="solid" />
+  </div>
+  <figure class="trio-photo">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/img/hero-portrait-still.webp" />
+      <img src="/img/hero-portrait.webp" width="360" height="640" alt="Portrait of Mahdi Fazel" loading="lazy" decoding="async" />
+    </picture>
+  </figure>
+  <article class="trio-card">
+    <div><h2>Mahdi Fazel</h2><p>Senior product & graphic designer</p></div>
+    <div>
+      <p>I turn the hard parts of fintech, SaaS and AI products, like multi-role dashboards, permissions and compliance, into interfaces teams can ship. On the graphic side, I design posters, social and brand visuals.</p>
+      <dl><div><dt>Based in</dt><dd>Berlin, Germany</dd></div><div><dt>Practising since</dt><dd>2017</dd></div></dl>
+    </div>
+  </article>
+</div>

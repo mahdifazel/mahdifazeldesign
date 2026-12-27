@@ -1,0 +1,10 @@
+---
+import Mark from './Mark.astro';
+const { href, label, icon = false, variant = 'dark', class: cls = '', external = false, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const attrs = href ? { href, ...(external && { target: '_blank', rel: 'noopener' }) } : { type: 'button' };
+---
+<Tag class:list={['btn', `btn-${variant}`, cls]} {...attrs} {...rest}>
+  {icon && <Mark />}
+  <span class="roll"><span class="roll-in" data-label={label}>{label}</span></span>
+</Tag>

@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import NextProject from '../../components/NextProject.astro';
+import { site } from '../../data/site';
+import { brands } from '../../data/brands';
+const img = (s: string) => `/img/brand/${s}.webp`;
+---
+<Base title="Brand & Social Design: Mahdi Fazel" description="Poster and photo series concepts for nine brands, by Mahdi Fazel.">
+  <section class="case wrap">
+    <h1><span class="line"><b data-rise>Brand &amp; Social Design</b></span><span class="line"><span data-rise>Nine brands, one idea each.</span></span></h1>
+    <div class="case-intro">
+      <div>
+        <p>For each brand I looked for one idea that could only belong to them, set it as a poster with one short line, and carried it through a series of four photos for social.</p>
+        <p class="case-note">Self-initiated concepts, not commissioned work. Images made with AI. Concept, art direction and layout by Mahdi Fazel.</p>
+      </div>
+      <nav aria-label="Brands">
+        <ol>{brands.map((b) => <li><a href={`#${b.slug}`} data-jump>{b.name}</a></li>)}</ol>
+      </nav>
+    </div>
+  </section>
+
+  {brands.map((b, i) => (
+    <section class="brand wrap" id={b.slug} aria-labelledby={`${b.slug}-h`}>
+      <div class="brand-text">
+        <p class="brand-no">{String(i + 1).padStart(2, '0')}/{String(brands.length).padStart(2, '0')}</p>
+        <h2 id={`${b.slug}-h`}>{b.name}</h2>
+        <p class="brand-place">{b.place}</p>
+        <p class="brand-line" lang={b.lang}>{b.line}</p>
+        <p>{b.text}</p>
+        {b.note && <p class="case-note">{b.note}</p>}
+      </div>
+      <div class="brand-grid">
+        <figure class="poster" data-wipe><img src={img(b.slug)} width="1200" height="1500" alt={`Poster for ${b.name}: ${b.line}`} loading={i ? 'lazy' : 'eager'} decoding="async" /></figure>
+        {[1, 2, 3, 4].map((n) => <figure data-wipe><img src={img(`${b.slug}-${n}`)} width="800" height="1000" alt={`${b.name}, photo ${n} of 4`} loading="lazy" decoding="async" /></figure>)}
+      </div>
+    </section>
+  ))}
+
+  <NextProject slug="brand-design" />
+
+  <section class="cta cta-sm wrap">
+    <p class="wo-text">Got a brand that needs one good idea?</p>
+    <Button href={site.call} external icon label="Book a 30-minute call" class="btn-lg" />
+  </section>
+</Base>

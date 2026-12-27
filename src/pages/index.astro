@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import Wordmark from '../components/Wordmark.astro';
+import WriteOn from '../components/WriteOn.astro';
+import Trio from '../components/Trio.astro';
+import Button from '../components/Button.astro';
+import { site, logos, testimonials, services, faqs } from '../data/site';
+import { projects } from '../data/projects';
+const featured = projects.filter((p) => p.featured);
+const Arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>';
+---
+<Base title="Mahdi Fazel: product, graphic and motion design">
+  <section class="hero" data-hero>
+    <div class="hero-text">
+      <h1><span class="line"><b>Complex products,</b></span><span class="line"><span>designed into clarity.</span></span></h1>
+      <p class="hero-lede">I'm Mahdi Fazel, a senior product designer in Berlin. I work across product, web, graphic design and motion, on the parts that are genuinely hard.</p>
+    </div>
+    <Wordmark class="hero-word" />
+    <div class="reel" data-reel><video src="/video/showreel.mp4" poster="/img/showreel.jpg" width="1920" height="1080" muted loop playsinline autoplay preload="auto" aria-label="Showreel of selected work"></video></div>
+  </section>
+
+  <section class="statement wrap"><WriteOn text="The interface is the last mile, not the work. I design what sits underneath it." /></section>
+
+  <section class="proof dark" data-dark-reveal>
+    <div class="dbg" data-dark></div>
+    <div class="proof-grid">
+      <div class="clients">
+        <h2 class="line"><span data-up>Teams and products</span></h2>
+        <ul>
+          {logos.map((l) => (
+            <li data-fade><span class="client-logo">{l.src ? <img src={l.src} width={l.w} height={l.h} alt={l.name} loading="lazy" decoding="async" /> : l.name}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="voices" data-voices role="group" aria-roledescription="carousel" aria-label="Testimonials">
+        <h2 class="line"><span data-up>Testimonials</span></h2>
+        <div class="voices-bar" data-fade>
+          <button type="button" data-prev aria-label="Previous testimonial" set:html={Arrow} />
+          <button type="button" data-next aria-label="Next testimonial" set:html={Arrow} />
+          <span class="count" data-count>01/{String(testimonials.length).padStart(2, '0')}</span>
+          <i data-progress></i>
+        </div>
+        <div class="voices-stack" data-fade>
+          {testimonials.map((t, i) => (
+            <figure class:list={{ on: i === 0 }} inert={i !== 0}>
+              <blockquote>“{t.quote}”</blockquote>
+              <figcaption><img src={t.img} width="256" height="256" alt="" loading="lazy" />{t.by}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services wrap" data-services>
+    <h2 class="h-sec">Services</h2>
+    <div class="services-grid">
+      <ul>
+        {services.map((s, i) => <li><button type="button" class:list={{ on: i === 0 }} aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button></li>)}
+      </ul>
+      <div class="services-media">
+        {services.map((s, i) => (
+          <div class:list={['sm', { on: i === 0 }]} style={`--i:${i / (services.length - 1)}`}>
+            {'video' in s
+              ? <video data-src={s.video} poster={s.img} muted loop playsinline preload="none" aria-label={`${s.name} example`}></video>
+              : <img src={s.img} alt={`${s.name} example`} width="1600" height="900" loading="lazy" decoding="async" />}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="featured wrap">
+    <h2 class="h-sec">Featured Work</h2>
+    <div class="slider" data-slider role="group" aria-roledescription="carousel" aria-label="Featured work">
+      <div class="track" tabindex="0" data-track>
+        {featured.map((p, i) => (
+          <article class="slide" aria-label={`${i + 1} of ${featured.length}: ${p.title}`}>
+            <div class="slide-media">
+              <img class="bd" src={p.backdrop} alt="" loading="lazy" decoding="async" draggable="false" />
+              <div class="scr">
+                {p.screen?.video
+                  ? <video data-src={p.screen.video} poster={p.screen.img} muted loop playsinline preload="none" aria-label={`${p.title} in motion`}></video>
+                  : <img src={p.screen?.img} alt={`${p.title} screens`} loading="lazy" decoding="async" draggable="false" />}
+              </div>
+            </div>
+            <div class="slide-text">
+              <div class="slide-head"><h3>{p.title}</h3><Button href={p.href} external={!p.href?.startsWith('/')} label={p.linkLabel ?? 'View shipped project'} variant="light" /></div>
+              {p.body.map((b) => <p>{b}</p>)}
+              <div class="ticker"><div class="ticker-in">
+                {[0, 1, 2, 3].map((n) => p.metrics.map((m) => <span class="chip" aria-hidden={n ? 'true' : undefined}><b>{m.value}</b>{m.label}</span>))}
+              </div></div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="slider-nav">
+        <button type="button" data-prev aria-label="Previous project" set:html={Arrow} />
+        <button type="button" data-next aria-label="Next project" set:html={Arrow} />
+      </div>
+      <div class="drag" data-drag aria-hidden="true"><span set:html={Arrow} />Drag<span set:html={Arrow} /></div>
+    </div>
+  </section>
+
+  <section class="isotype wrap" data-isotype><Trio /></section>
+
+  <section class="faq dark" data-dark-reveal>
+    <div class="dbg" data-dark></div>
+    <div class="faq-grid">
+      <figure data-fade><img src="/img/projects-mockup.webp" alt="Tablets, phones and posters laid out on a table, showing Tino 24/7, Neaxaco, Matchwerk, DataGuard, Taxmaro, RoomReady and brand posters" width="1404" height="1872" loading="lazy" decoding="async" /></figure>
+      <div>
+        <h2 class="line" id="faq-h"><span data-up>Frequently asked questions</span></h2>
+        <div class="faq-list">
+          {faqs.map((f) => <details data-fade><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta wrap">
+    <WriteOn text="Got a product that's harder than it looks?" />
+    <Button href={site.call} external icon label="Book a 30-minute call" class="btn-lg" />
+  </section>
+</Base>

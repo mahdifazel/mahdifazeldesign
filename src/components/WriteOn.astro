@@ -1,0 +1,10 @@
+---
+// Dusty ghost text that turns solid word by word as the page scrolls.
+// scripts/dust.ts draws the moving dust. The CSS filter on .wo-g is the still fallback without WebGL.
+const { text, class: cls = '' } = Astro.props;
+const words = text.split(' ');
+---
+<div class:list={['writeon', cls]} data-writeon>
+  <p class="wo-text">{words.map((w: string) => <><span class="wo-w">{w}</span>{' '}</>)}</p>
+  <p class="wo-ghost" aria-hidden="true">{words.map((w: string) => <><span class="wo-g">{w}</span>{' '}</>)}</p>
+</div>

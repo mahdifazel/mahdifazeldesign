@@ -1,0 +1,11 @@
+---
+import type { Media } from '../data/cases';
+interface Props { m: Media; eager?: boolean }
+const { m, eager = false } = Astro.props;
+---
+<figure data-wipe>
+  {m.film ? <video src={m.film} poster={m.img} controls playsinline preload="none" aria-label={m.alt} />
+    : m.video ? <video data-src={m.video} poster={m.img} muted loop playsinline preload="none" aria-label={m.alt} />
+    : <img src={m.img} width="1600" height="900" alt={m.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+  {m.caption && <figcaption>{m.caption}</figcaption>}
+</figure>

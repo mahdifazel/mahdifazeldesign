@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+import { projects, serviceNames } from '../data/projects';
+---
+<Base title="Work: Mahdi Fazel" description="Product, graphic, motion and web design projects by Mahdi Fazel.">
+  <h1 class="sr">Work</h1>
+  <section class="work wrap" data-work>
+    <aside data-filters>
+      <h2>Filter by service</h2>
+      <div class="filters">
+        <button type="button" aria-pressed="true" data-filter="">All projects</button>
+        {serviceNames.map((s) => <button type="button" aria-pressed="false" data-filter={s}>{s}</button>)}
+      </div>
+      <p class="sr" role="status" data-status></p>
+    </aside>
+    <div class="cards">
+      {projects.map((p) => {
+        const Tag = p.href ? 'a' : 'div';
+        return (
+          <Tag class:list={['card', { 'card-film': p.film }]} data-tags={p.services.join('|')} {...(p.href && { href: p.href, ...(!p.href.startsWith('/') && { target: '_blank', rel: 'noopener' }) })}>
+            <div class="card-media">
+              {p.youtube || p.watch ? (
+                <a class="yt" href={p.watch ?? `https://www.youtube.com/watch?v=${p.youtube}`} target="_blank" rel="noopener" data-yt={p.youtube} aria-label={`Play the film: ${p.title}`}>
+                  <img src={p.card} alt="" loading="lazy" decoding="async" />
+                  <span class="btn btn-dark"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor" /></svg>Play film</span>
+                </a>
+              ) : p.film ? <video src={p.film} poster={p.card} controls playsinline preload="none" aria-label={`${p.title}, film with sound`} /> : <img src={p.card} alt="" loading="lazy" decoding="async" />}
+              {p.metrics[0] && <div class="card-over" aria-hidden="true"><span class="chip"><b>{p.metrics[0].value}</b>{p.metrics[0].label}</span><span class="btn btn-light">{p.linkLabel ?? 'View shipped project'}</span></div>}
+            </div>
+            <h3>{p.title}</h3>
+            <p>{p.summary}</p>
+            <ul>{p.services.map((s) => <li>{s}</li>)}</ul>
+          </Tag>
+        );
+      })}
+    </div>
+  </section>
+  <section class="cta cta-sm wrap">
+    <p class="wo-text">Got a product that's harder than it looks?</p>
+    <Button href={site.call} external icon label="Book a 30-minute call" class="btn-lg" />
+  </section>
+</Base>

@@ -1,0 +1,33 @@
+---
+import Mark from './Mark.astro';
+import Button from './Button.astro';
+import { site, nav } from '../data/site';
+const path = Astro.url.pathname.replace(/\/?(index\.html)?$/, '/');
+---
+{/* Two copies of the same bar. The second is clipped to whatever dark section
+    is passing underneath, so the colours switch exactly at the section edge. */}
+{['light', 'dark'].map((tone) => (
+  <div class:list={['bar', `bar-${tone}`]} data-bar={tone} aria-hidden={tone === 'dark' ? 'true' : undefined}>
+    <a class="logo" href="/" aria-label="Mahdi Fazel, home" tabindex={tone === 'dark' ? -1 : undefined}><Mark /></a>
+    <div class="actions" data-actions>
+      <Button href={site.call} external icon label="Talk to Mahdi" class="btn-talk" tabindex={tone === 'dark' ? -1 : undefined} />
+      <Button label="Menu" variant="light" data-menu-toggle aria-expanded="false" aria-controls="site-menu" tabindex={tone === 'dark' ? -1 : undefined} />
+    </div>
+  </div>
+))}
+<div class="scrim" data-scrim></div>
+<div class="menu" id="site-menu" role="dialog" aria-label="Menu" inert>
+  <div class="menu-in">
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li class="line"><a class="menu-link" href={n.href} aria-current={path === n.href ? 'page' : undefined}><span>{n.label}</span><Mark /></a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="menu-foot">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <div><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={site.call} target="_blank" rel="noopener">Book a call</a></div>
+    </div>
+  </div>
+</div>
