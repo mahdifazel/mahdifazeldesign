@@ -450,7 +450,10 @@ function filters() {
     $('.cards', w)!.classList.toggle('solo', seen.length === 1);
     $('[data-status]', w)!.textContent = `${seen.length} ${seen.length === 1 ? 'project' : 'projects'} shown`;
     if (!root().classList.contains('rm')) gsap.fromTo(seen, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.05, ease: 'expo.out', overwrite: true });
+    // A new filter starts at the top. With the smoother it jumps, because the cards fade in anew.
+    if (smoother) smoother.scrollTop(0);
     ScrollTrigger.refresh();
+    if (!smoother) scrollTo({ top: 0, behavior: root().classList.contains('rm') ? 'auto' : 'smooth' });
   }));
   if (!root().classList.contains('rm')) {
     gsap.from(cards, { opacity: 0, y: 50, duration: 1, stagger: 0.07, ease: 'expo.out' });
