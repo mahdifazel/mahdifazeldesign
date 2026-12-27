@@ -26,7 +26,7 @@ Or, from this folder: `npx vercel`.
 | The nine brands inside Brand & Social Design | `src/data/brands.ts`, images in `public/img/brand/` |
 | Contact links, logos, testimonials, services, FAQ | `src/data/site.ts` |
 | Headline and section texts | `src/pages/index.astro`, `src/pages/about.astro` |
-| Images and videos | `public/img`, `public/video` |
+| Images and videos | `public/img`, `public/video` (replace a file under the same name and the build gives it a new address, so visitors see it at once) |
 | Colours, type sizes, spacing | top of `src/styles/global.css` |
 | Animations | `src/scripts/main.ts` |
 
