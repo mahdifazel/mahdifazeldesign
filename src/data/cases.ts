@@ -51,7 +51,7 @@ export const cases: Case[] = [
     ],
     media: [
       { img: '/img/dataguard-platform.webp', alt: 'The DataGuard platform on a monitor, with contract details and reporting cards in front of it' },
-      { img: '/img/dataguard-motion.jpg', film: '/video/dataguard-audit.mp4', alt: 'The Privacy Audit film', caption: 'The Privacy Audit film, one minute, with sound' },
+      { img: '/img/dataguard-film.webp', film: '/video/dataguard-audit.mp4', alt: 'The Privacy Audit film', caption: 'The Privacy Audit film, one minute, with sound' },
       { img: '/img/dataguard-report.webp', alt: 'The DataGuard annual privacy report for 2021, in German', caption: 'Annual privacy report' },
     ],
   },

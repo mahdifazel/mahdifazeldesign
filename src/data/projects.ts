@@ -192,7 +192,7 @@ export const projects: Project[] = [
     body: [],
     metrics: [],
     services: ['Motion Graphics'],
-    card: '/img/dataguard-motion.jpg',
+    card: '/img/dataguard-film.webp',
     film: '/video/dataguard-audit.mp4',
   },
   {
