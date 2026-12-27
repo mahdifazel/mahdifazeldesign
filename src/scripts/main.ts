@@ -34,7 +34,6 @@ function init() {
     services(calm);
     slider(calm);
     filters();
-    youtube();
     lazyVideo(calm);
 
     const mm = gsap.matchMedia();
@@ -457,22 +456,6 @@ function filters() {
     gsap.from(cards, { opacity: 0, y: 50, duration: 1, stagger: 0.07, ease: 'expo.out' });
     ScrollTrigger.create({ trigger: w, start: 'top top', end: () => `bottom ${innerHeight * 0.55}px`, pin: innerWidth > 767 ? $('[data-filters]', w) : false, pinSpacing: false });
   }
-}
-
-/* YouTube films: the player replaces the picture on click. The preview can't hold a frame, so there the link opens YouTube. */
-function youtube() {
-  if (import.meta.env.PUBLIC_PREVIEW) return;
-  $$('[data-yt]').forEach((a) => on(a, 'click', (e) => {
-    if ((e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey) return;
-    e.preventDefault();
-    const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
-    f.title = a.getAttribute('aria-label')!.replace('Play the film: ', '');
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    a.replaceWith(f);
-    f.focus();
-  }));
 }
 
 /* Videos load and play only while they are on screen. */

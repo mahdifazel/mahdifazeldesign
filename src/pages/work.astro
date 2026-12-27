@@ -21,12 +21,7 @@ import { projects, serviceNames } from '../data/projects';
         return (
           <Tag class:list={['card', { 'card-film': p.film }]} data-tags={p.services.join('|')} {...(p.href && { href: p.href, ...(!p.href.startsWith('/') && { target: '_blank', rel: 'noopener' }) })}>
             <div class="card-media">
-              {p.youtube || p.watch ? (
-                <a class="yt" href={p.watch ?? `https://www.youtube.com/watch?v=${p.youtube}`} target="_blank" rel="noopener" data-yt={p.youtube} aria-label={`Play the film: ${p.title}`}>
-                  <img src={p.card} alt="" loading="lazy" decoding="async" />
-                  <span class="btn btn-dark"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor" /></svg>Play film</span>
-                </a>
-              ) : p.film ? <video src={p.film} poster={p.card} controls playsinline preload="none" aria-label={`${p.title}, film with sound`} /> : <img src={p.card} alt="" loading="lazy" decoding="async" />}
+              {p.film ? <video src={p.film} poster={p.card} controls playsinline preload="none" aria-label={`${p.title}, film with sound`} /> : <img src={p.card} alt="" loading="lazy" decoding="async" />}
               {p.metrics[0] && <div class="card-over" aria-hidden="true"><span class="chip"><b>{p.metrics[0].value}</b>{p.metrics[0].label}</span><span class="btn btn-light">{p.linkLabel ?? 'View shipped project'}</span></div>}
             </div>
             <h3>{p.title}</h3>

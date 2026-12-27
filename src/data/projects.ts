@@ -29,10 +29,6 @@ export interface Project {
   featured?: boolean;
   /** Motion work has no page: the film plays right in its card on /work/ */
   film?: string;
-  /** Same, for a film that lives on YouTube: the video id. The player loads only after a click. */
-  youtube?: string;
-  /** Same, for a film we have no file of: the page it opens in a new tab */
-  watch?: string;
 }
 
 export const projects: Project[] = [
@@ -204,7 +200,7 @@ export const projects: Project[] = [
     metrics: [],
     services: ['Motion Graphics'],
     card: '/img/daric.webp',
-    youtube: 'wOOs60ZMjZQ',
+    film: '/video/daric.mp4',
   },
   {
     slug: 'daric-dots',
@@ -215,6 +211,6 @@ export const projects: Project[] = [
     metrics: [],
     services: ['Motion Graphics'],
     card: '/img/daric-dots.webp',
-    watch: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:6536114116485091328/',
+    film: '/video/daric-dots.mp4',
   },
 ];
